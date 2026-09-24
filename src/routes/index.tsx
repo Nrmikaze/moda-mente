@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
 const cats = [
   { img: fem, title: "Feminino", text: "Vestidos, blusas e conjuntos que vão do café da manhã ao happy hour sem perder o charme." },
   { img: inf, title: "Infantil", text: "Conforto para brincar, estilo para arrasar. Roupinhas que acompanham cada aventura." },
-  { img: bas, title: "Básicos Atemporais", text: "As peças-coringa que você vai usar hoje, amanhã e daqui a cinco anos. Sem prazo de validade." },
+  { img: bas, title: "Acessórios", text: "Detalhes que transformam o look e deixam cada produção ainda mais especial." },
 ];
 
 function Home() {
@@ -59,13 +59,9 @@ function Home() {
       </section>
 
       <section className="bg-secondary">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 text-center md:grid-cols-3">
-          {[["Frete grátis", "Em compras acima de R$ 299"], ["1ª troca grátis", "Até 30 dias, sem burocracia"], ["Até 6x sem juros", "No cartão, com pix com desconto"]].map(([t, d]) => (
-            <div key={t}>
-              <p className="font-display text-2xl font-semibold">{t}</p>
-              <p className="mt-1 text-secondary-foreground/80">{d}</p>
-            </div>
-          ))}
+        <div className="mx-auto max-w-6xl px-6 py-16 text-center">
+          <p className="font-display text-2xl font-semibold">Até 6x sem juros</p>
+          <p className="mt-1 text-secondary-foreground/80">Mais facilidade para renovar seus looks</p>
         </div>
       </section>
     </SiteLayout>
