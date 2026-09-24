@@ -1,24 +1,25 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import logo from "@/assets/mv-modas-logo.png.asset.json";
 
 const nav = [
   { to: "/", label: "Início" },
-  { to: "/produto", label: "Produto" },
+  { to: "/produto", label: "Coleção" },
   { to: "/quem-somos", label: "Quem Somos" },
   { to: "/trocas", label: "Trocas" },
-  { to: "/entrega", label: "Entrega" },
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="bg-primary py-2 text-center text-xs text-primary-foreground">
-        Frete grátis acima de R$ 299 · 1ª troca por nossa conta 💛
+        Moda feminina e infantil para todos os momentos
       </div>
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <Link to="/" className="font-display text-2xl font-semibold tracking-tight">
-            MV <span className="text-primary">MODAS</span>
+          <Link to="/" className="flex items-center gap-3 font-display text-2xl font-semibold">
+            <img src={logo.url} alt="Logo MV Modas Multimarcas" className="h-14 w-20 object-contain" />
+            <span>MV <span className="text-primary">MODAS</span></span>
           </Link>
           <nav className="flex flex-wrap gap-5 text-sm">
             {nav.map((n) => (
@@ -41,14 +42,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <p className="font-medium">Ajuda</p>
             <ul className="mt-2 space-y-1 text-muted-foreground">
               <li><Link to="/trocas">Trocas e devoluções</Link></li>
-              <li><Link to="/entrega">Prazo de entrega</Link></li>
               <li><Link to="/quem-somos">Quem somos</Link></li>
             </ul>
           </div>
           <div className="text-sm text-muted-foreground">
             <p className="font-medium text-foreground">Fale com a gente</p>
-            <p className="mt-2">WhatsApp: (00) 00000-0000</p>
-            <p>contato@mvmodas.com.br</p>
+            <div className="mt-2 space-y-1">
+              <p><a href="https://wa.me/5521964656323" target="_blank" rel="noreferrer" className="hover:text-foreground">WhatsApp: (21) 96465-6323</a></p>
+              <p><a href="mailto:moniquecelestinoluiz@gmail.com" className="break-all hover:text-foreground">E-mail: moniquecelestinoluiz@gmail.com</a></p>
+              <p><a href="https://www.instagram.com/mvmodass_/" target="_blank" rel="noreferrer" className="hover:text-foreground">Instagram: @Mvmodass_</a></p>
+              <p>Rua Monte Agudo, 428, Comendador Soares — Nova Iguaçu</p>
+            </div>
           </div>
         </div>
       </footer>
