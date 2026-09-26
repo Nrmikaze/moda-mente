@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { categorias, pecas, medidas, type Categoria } from "@/lib/catalogo";
@@ -21,8 +20,7 @@ export const Route = createFileRoute("/produto")({
 
 function Colecao() {
   const { categoria: categoriaBusca } = Route.useSearch();
-  const [categoriaLocal, setCategoriaLocal] = useState<Categoria | undefined>();
-  const categoria = categoriaBusca ?? categoriaLocal;
+  const categoria = categoriaBusca;
   const lista = categoria ? pecas.filter((p) => p.categoria === categoria) : pecas;
 
   return (
@@ -32,9 +30,9 @@ function Colecao() {
         <h1 className="mt-3 text-4xl font-semibold md:text-5xl">Nossa coleção</h1>
         <p className="mt-4 max-w-xl text-muted-foreground">Encontre o que combina com você e com os pequenos.</p>
         <div className="mt-8 flex flex-wrap gap-2" aria-label="Filtrar coleção">
-          <Button variant={!categoria ? "default" : "outline"} onClick={() => { setCategoriaLocal(undefined); window.history.replaceState(null, "", "/produto"); }}>Tudo</Button>
+          <Button asChild variant={!categoria ? "default" : "outline"}><Link to="/produto" search={{ categoria: undefined }}>Tudo</Link></Button>
           {categorias.map((c) => (
-            <Button key={c.id} variant={categoria === c.id ? "default" : "outline"} onClick={() => { setCategoriaLocal(c.id); window.history.replaceState(null, "", `/produto?categoria=${c.id}`); }}>{c.nome}</Button>
+            <Button asChild key={c.id} variant={categoria === c.id ? "default" : "outline"}><Link to="/produto" search={{ categoria: c.id }}>{c.nome}</Link></Button>
           ))}
         </div>
       </section>
