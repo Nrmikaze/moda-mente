@@ -4,9 +4,9 @@ import { SiteLayout, PageHeader } from "@/components/SiteLayout";
 export const Route = createFileRoute("/quem-somos")({
   head: () => ({
     meta: [
-      { title: "Quem Somos — MV MODAS" },
-      { name: "description", content: "Conheça a história da MV MODAS: moda leve e atemporal para mulheres e crianças." },
-      { property: "og:title", content: "Quem Somos — MV MODAS" },
+      { title: "Quem Somos | Nossa História" },
+      { name: "description", content: "Conheça nossa história: moda leve e atemporal para mulheres e crianças." },
+      { property: "og:title", content: "Quem Somos | Nossa História" },
       { property: "og:description", content: "Nossa história, missão e valores." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -20,7 +20,7 @@ function About() {
     <SiteLayout>
       <PageHeader eyebrow="Nossa história" title="Moda que atravessa gerações" />
       <div className="mx-auto max-w-2xl space-y-5 px-6 text-lg leading-relaxed text-muted-foreground">
-        <p>A MV MODAS nasceu de uma ideia simples: e se as roupas que a gente ama durassem mais que uma estação? Cansadas de tendências que somem em semanas, decidimos criar uma loja onde estilo e atemporalidade andam de mãos dadas.</p>
+        <p>Nossa loja nasceu de uma ideia simples: e se as roupas que a gente ama durassem mais que uma estação? Cansadas de tendências que somem em semanas, decidimos criar um lugar onde estilo e atemporalidade andam de mãos dadas.</p>
         <p>Aqui, mãe, filha, tia e sobrinha encontram peças que conversam entre si — leves, confortáveis e cheias de personalidade. Roupas para viver a vida real: o trabalho, a escola, o passeio de domingo e aquela festa que ninguém quer perder.</p>
         <p>Cada peça é escolhida a dedo, pensando em tecido, caimento e em quanto tempo ela vai continuar linda no seu armário.</p>
       </div>

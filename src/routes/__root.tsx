@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MV MODAS" },
+      { title: "Moda feminina e infantil" },
       { name: "description", content: "Moda feminina e infantil atemporal." },
     ],
     links: [

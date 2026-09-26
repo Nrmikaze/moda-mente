@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
+import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero.jpg";
 import fem from "@/assets/products/feminino-1.jpg";
 import inf from "@/assets/products/infantil-1.jpg";
