@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AjudaRouteImport } from './routes/ajuda'
 import { Route as EntregaRouteImport } from './routes/entrega'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProdutoRouteImport } from './routes/produto'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as TrocasRouteImport } from './routes/trocas'
@@ -22,9 +24,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AjudaRoute = AjudaRouteImport.update({
+  id: '/ajuda',
+  path: '/ajuda',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EntregaRoute = EntregaRouteImport.update({
   id: '/entrega',
   path: '/entrega',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdutoRoute = ProdutoRouteImport.update({
@@ -55,7 +67,9 @@ const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ajuda': typeof AjudaRoute
   '/entrega': typeof EntregaRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/produto': typeof ProdutoRouteWithChildren
   '/quem-somos': typeof QuemSomosRoute
   '/trocas': typeof TrocasRoute
@@ -64,7 +78,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ajuda': typeof AjudaRoute
   '/entrega': typeof EntregaRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/quem-somos': typeof QuemSomosRoute
   '/trocas': typeof TrocasRoute
   '/produto/$slug': typeof ProdutoSlugRoute
@@ -73,7 +89,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ajuda': typeof AjudaRoute
   '/entrega': typeof EntregaRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/produto': typeof ProdutoRouteWithChildren
   '/quem-somos': typeof QuemSomosRoute
   '/trocas': typeof TrocasRoute
@@ -84,7 +102,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ajuda'
     | '/entrega'
+    | '/privacidade'
     | '/produto'
     | '/quem-somos'
     | '/trocas'
@@ -92,11 +112,20 @@ export interface FileRouteTypes {
     | '/produto/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/entrega' | '/quem-somos' | '/trocas' | '/produto/$slug' | '/produto'
+    | '/'
+    | '/ajuda'
+    | '/entrega'
+    | '/privacidade'
+    | '/quem-somos'
+    | '/trocas'
+    | '/produto/$slug'
+    | '/produto'
   id:
     | '__root__'
     | '/'
+    | '/ajuda'
     | '/entrega'
+    | '/privacidade'
     | '/produto'
     | '/quem-somos'
     | '/trocas'
@@ -106,7 +135,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AjudaRoute: typeof AjudaRoute
   EntregaRoute: typeof EntregaRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   ProdutoRoute: typeof ProdutoRouteWithChildren
   QuemSomosRoute: typeof QuemSomosRoute
   TrocasRoute: typeof TrocasRoute
@@ -121,11 +152,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ajuda': {
+      id: '/ajuda'
+      path: '/ajuda'
+      fullPath: '/ajuda'
+      preLoaderRoute: typeof AjudaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/entrega': {
       id: '/entrega'
       path: '/entrega'
       fullPath: '/entrega'
       preLoaderRoute: typeof EntregaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produto': {
@@ -181,7 +226,9 @@ const ProdutoRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AjudaRoute: AjudaRoute,
   EntregaRoute: EntregaRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   ProdutoRoute: ProdutoRouteWithChildren,
   QuemSomosRoute: QuemSomosRoute,
   TrocasRoute: TrocasRoute,
