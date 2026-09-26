@@ -5,7 +5,7 @@ import { categorias, pecas, medidas, type Categoria } from "@/lib/catalogo";
 
 export const Route = createFileRoute("/produto/")({
   validateSearch: (search: Record<string, unknown>) => ({
-    categoria: categorias.some((c) => c.id === search.categoria) ? search.categoria as Categoria : undefined,
+    categoria: categorias.some((c) => c.id === search["categoria"]) ? search["categoria"] as Categoria : undefined,
   }),
   head: () => ({ meta: [
     { title: "Coleção Feminina, Infantil e Acessórios" },
