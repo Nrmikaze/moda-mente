@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EntregaRouteImport } from './routes/entrega'
+import { Route as ProdutoRouteImport } from './routes/produto'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as TrocasRouteImport } from './routes/trocas'
 import { Route as ProdutoIndexRouteImport } from './routes/produto.index'
@@ -26,6 +27,11 @@ const EntregaRoute = EntregaRouteImport.update({
   path: '/entrega',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProdutoRoute = ProdutoRouteImport.update({
+  id: '/produto',
+  path: '/produto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuemSomosRoute = QuemSomosRouteImport.update({
   id: '/quem-somos',
   path: '/quem-somos',
@@ -37,19 +43,20 @@ const TrocasRoute = TrocasRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdutoIndexRoute = ProdutoIndexRouteImport.update({
-  id: '/produto/',
-  path: '/produto/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProdutoRoute,
 } as any)
 const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
-  id: '/produto/$slug',
-  path: '/produto/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProdutoRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/entrega': typeof EntregaRoute
+  '/produto': typeof ProdutoRouteWithChildren
   '/quem-somos': typeof QuemSomosRoute
   '/trocas': typeof TrocasRoute
   '/produto/$slug': typeof ProdutoSlugRoute
@@ -67,6 +74,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/entrega': typeof EntregaRoute
+  '/produto': typeof ProdutoRouteWithChildren
   '/quem-somos': typeof QuemSomosRoute
   '/trocas': typeof TrocasRoute
   '/produto/$slug': typeof ProdutoSlugRoute
@@ -77,6 +85,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/entrega'
+    | '/produto'
     | '/quem-somos'
     | '/trocas'
     | '/produto/$slug'
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/entrega'
+    | '/produto'
     | '/quem-somos'
     | '/trocas'
     | '/produto/$slug'
@@ -97,10 +107,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EntregaRoute: typeof EntregaRoute
+  ProdutoRoute: typeof ProdutoRouteWithChildren
   QuemSomosRoute: typeof QuemSomosRoute
   TrocasRoute: typeof TrocasRoute
-  ProdutoSlugRoute: typeof ProdutoSlugRoute
-  ProdutoIndexRoute: typeof ProdutoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -119,6 +128,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntregaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/produto': {
+      id: '/produto'
+      path: '/produto'
+      fullPath: '/produto'
+      preLoaderRoute: typeof ProdutoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quem-somos': {
       id: '/quem-somos'
       path: '/quem-somos'
@@ -135,28 +151,40 @@ declare module '@tanstack/react-router' {
     }
     '/produto/': {
       id: '/produto/'
-      path: '/produto'
+      path: '/'
       fullPath: '/produto/'
       preLoaderRoute: typeof ProdutoIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ProdutoRoute
     }
     '/produto/$slug': {
       id: '/produto/$slug'
-      path: '/produto/$slug'
+      path: '/$slug'
       fullPath: '/produto/$slug'
       preLoaderRoute: typeof ProdutoSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ProdutoRoute
     }
   }
 }
 
+interface ProdutoRouteChildren {
+  ProdutoSlugRoute: typeof ProdutoSlugRoute
+  ProdutoIndexRoute: typeof ProdutoIndexRoute
+}
+
+const ProdutoRouteChildren: ProdutoRouteChildren = {
+  ProdutoSlugRoute: ProdutoSlugRoute,
+  ProdutoIndexRoute: ProdutoIndexRoute,
+}
+
+const ProdutoRouteWithChildren =
+  ProdutoRoute._addFileChildren(ProdutoRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EntregaRoute: EntregaRoute,
+  ProdutoRoute: ProdutoRouteWithChildren,
   QuemSomosRoute: QuemSomosRoute,
   TrocasRoute: TrocasRoute,
-  ProdutoSlugRoute: ProdutoSlugRoute,
-  ProdutoIndexRoute: ProdutoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
