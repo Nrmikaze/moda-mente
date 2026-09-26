@@ -1,4 +1,4 @@
-- [ ] Trocar logo, cor e nome visível
-- [ ] Criar vitrines feminina, infantil e acessórios com quatro peças cada
-- [ ] Criar página de produto com tamanho e compra pelo WhatsApp
-- [ ] Conferir navegação e visual em celular e computador
+- [x] Trocar logo, cor e nome visível
+- [x] Criar vitrines feminina, infantil e acessórios com quatro peças cada
+- [x] Criar página de produto com tamanho e compra pelo WhatsApp
+- [x] Conferir navegação e visual em celular e computador
