@@ -4,9 +4,9 @@ import { SiteLayout, PageHeader } from "@/components/SiteLayout";
 export const Route = createFileRoute("/entrega")({
   head: () => ({
     meta: [
-      { title: "Prazo de Entrega — MV MODAS" },
-      { name: "description", content: "Prazos de envio e entrega da MV MODAS para todo o Brasil, com frete grátis acima de R$ 299." },
-      { property: "og:title", content: "Prazo de Entrega — MV MODAS" },
+      { title: "Prazo de Entrega | Informações" },
+      { name: "description", content: "Consulte informações sobre prazos de envio e entrega." },
+      { property: "og:title", content: "Prazo de Entrega | Informações" },
       { property: "og:description", content: "Entregamos para todo o Brasil." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

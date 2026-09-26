@@ -14,6 +14,8 @@ import { Route as EntregaRouteImport } from './routes/entrega'
 import { Route as ProdutoRouteImport } from './routes/produto'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as TrocasRouteImport } from './routes/trocas'
+import { Route as ProdutoIndexRouteImport } from './routes/produto.index'
+import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,41 +42,72 @@ const TrocasRoute = TrocasRouteImport.update({
   path: '/trocas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProdutoIndexRoute = ProdutoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProdutoRoute,
+} as any)
+const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProdutoRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/entrega': typeof EntregaRoute
-  '/produto': typeof ProdutoRoute
+  '/produto': typeof ProdutoRouteWithChildren
   '/quem-somos': typeof QuemSomosRoute
   '/trocas': typeof TrocasRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
+  '/produto/': typeof ProdutoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/entrega': typeof EntregaRoute
-  '/produto': typeof ProdutoRoute
   '/quem-somos': typeof QuemSomosRoute
   '/trocas': typeof TrocasRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
+  '/produto': typeof ProdutoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/entrega': typeof EntregaRoute
-  '/produto': typeof ProdutoRoute
+  '/produto': typeof ProdutoRouteWithChildren
   '/quem-somos': typeof QuemSomosRoute
   '/trocas': typeof TrocasRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
+  '/produto/': typeof ProdutoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/entrega' | '/produto' | '/quem-somos' | '/trocas'
+  fullPaths:
+    | '/'
+    | '/entrega'
+    | '/produto'
+    | '/quem-somos'
+    | '/trocas'
+    | '/produto/$slug'
+    | '/produto/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/entrega' | '/produto' | '/quem-somos' | '/trocas'
-  id: '__root__' | '/' | '/entrega' | '/produto' | '/quem-somos' | '/trocas'
+  to:
+    '/' | '/entrega' | '/quem-somos' | '/trocas' | '/produto/$slug' | '/produto'
+  id:
+    | '__root__'
+    | '/'
+    | '/entrega'
+    | '/produto'
+    | '/quem-somos'
+    | '/trocas'
+    | '/produto/$slug'
+    | '/produto/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EntregaRoute: typeof EntregaRoute
-  ProdutoRoute: typeof ProdutoRoute
+  ProdutoRoute: typeof ProdutoRouteWithChildren
   QuemSomosRoute: typeof QuemSomosRoute
   TrocasRoute: typeof TrocasRoute
 }
@@ -116,13 +149,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrocasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/produto/': {
+      id: '/produto/'
+      path: '/'
+      fullPath: '/produto/'
+      preLoaderRoute: typeof ProdutoIndexRouteImport
+      parentRoute: typeof ProdutoRoute
+    }
+    '/produto/$slug': {
+      id: '/produto/$slug'
+      path: '/$slug'
+      fullPath: '/produto/$slug'
+      preLoaderRoute: typeof ProdutoSlugRouteImport
+      parentRoute: typeof ProdutoRoute
+    }
   }
 }
+
+interface ProdutoRouteChildren {
+  ProdutoSlugRoute: typeof ProdutoSlugRoute
+  ProdutoIndexRoute: typeof ProdutoIndexRoute
+}
+
+const ProdutoRouteChildren: ProdutoRouteChildren = {
+  ProdutoSlugRoute: ProdutoSlugRoute,
+  ProdutoIndexRoute: ProdutoIndexRoute,
+}
+
+const ProdutoRouteWithChildren =
+  ProdutoRoute._addFileChildren(ProdutoRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EntregaRoute: EntregaRoute,
-  ProdutoRoute: ProdutoRoute,
+  ProdutoRoute: ProdutoRouteWithChildren,
   QuemSomosRoute: QuemSomosRoute,
   TrocasRoute: TrocasRoute,
 }

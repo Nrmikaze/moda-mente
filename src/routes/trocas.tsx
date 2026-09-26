@@ -4,9 +4,9 @@ import { SiteLayout, PageHeader } from "@/components/SiteLayout";
 export const Route = createFileRoute("/trocas")({
   head: () => ({
     meta: [
-      { title: "Trocas e Devoluções — MV MODAS" },
-      { name: "description", content: "Consulte os prazos, condições e orientações para trocas e devoluções da MV MODAS." },
-      { property: "og:title", content: "Trocas e Devoluções — MV MODAS" },
+      { title: "Trocas e Devoluções | Informações" },
+      { name: "description", content: "Consulte os prazos, condições e orientações para trocas e devoluções." },
+      { property: "og:title", content: "Trocas e Devoluções | Informações" },
       { property: "og:description", content: "Troque sem complicação em até 30 dias." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

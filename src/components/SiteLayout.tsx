@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import logo from "@/assets/mv-modas-logo.png.asset.json";
+import logo from "@/assets/mv-logo-preta.png.asset.json";
 
 const nav = [
   { to: "/", label: "Início" },
@@ -17,9 +17,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </div>
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <Link to="/" className="flex items-center gap-3 font-display text-2xl font-semibold">
-            <img src={logo.url} alt="Logo MV Modas Multimarcas" className="h-14 w-20 object-contain" />
-            <span>MV <span className="text-primary">MODAS</span></span>
+          <Link to="/" aria-label="Página inicial" className="flex items-center">
+            <img src={logo.url} alt="Logo da loja" className="h-16 w-24 object-contain" />
           </Link>
           <nav className="flex flex-wrap gap-5 text-sm">
             {nav.map((n) => (
@@ -35,7 +34,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="mt-24 border-t border-border bg-muted">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-3">
           <div>
-            <p className="font-display text-xl font-semibold">MV MODAS</p>
+            <img src={logo.url} alt="Logo da loja" loading="lazy" className="h-20 w-28 object-contain" />
             <p className="mt-2 text-sm text-muted-foreground">Estilo que atravessa gerações. Para você e para os pequenos.</p>
           </div>
           <div className="text-sm">

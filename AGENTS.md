@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Mantenha os produtos centralizados em `src/lib/catalogo.ts` para que vitrine e detalhes exibam as mesmas informações.
