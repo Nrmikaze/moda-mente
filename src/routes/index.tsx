@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import hero from "@/assets/hero.jpg";
-import fem from "@/assets/cat-feminino.jpg";
-import inf from "@/assets/cat-infantil.jpg";
-import bas from "@/assets/cat-basicos.jpg";
+import fem from "@/assets/products/feminino-1.jpg";
+import inf from "@/assets/products/infantil-1.jpg";
+import bas from "@/assets/products/acessorios-1.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,7 +29,7 @@ function Home() {
   return (
     <SiteLayout>
       <section className="relative">
-        <img src={hero} alt="Mãe e filha com looks MV MODAS" width={1600} height={1008} className="h-[78vh] w-full object-cover" />
+        <img src={hero} alt="Mãe e filha com looks coordenados" width={1600} height={1008} className="h-[78vh] w-full object-cover saturate-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/60 via-foreground/20 to-transparent" />
         <div className="absolute inset-0 mx-auto flex max-w-6xl items-center px-6">
           <div className="max-w-lg text-background">
@@ -47,7 +47,7 @@ function Home() {
         <h2 className="text-center text-4xl font-semibold">Escolha seu estilo</h2>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {cats.map((c) => (
-            <Link to="/produto" key={c.title} className="group">
+            <Link to="/produto" search={{ categoria: c.title === "Feminino" ? "feminino" : c.title === "Infantil" ? "infantil" : "acessorios" }} key={c.title} className="group">
               <div className="overflow-hidden rounded-2xl">
                 <img src={c.img} alt={c.title} loading="lazy" width={800} height={1008} className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" />
               </div>
