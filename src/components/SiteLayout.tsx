@@ -1,20 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { Star } from "lucide-react";
 import logo from "@/assets/mv-logo-preta.png.asset.json";
+import { PaymentMarks, SecureMark } from "@/components/PaymentMarks";
 
 const nav = [
   { to: "/", label: "Início" },
   { to: "/produto", label: "Coleção" },
   { to: "/quem-somos", label: "Quem Somos" },
   { to: "/trocas", label: "Trocas" },
+  { to: "/ajuda", label: "Atendimento" },
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="bg-primary py-2 text-center text-xs text-primary-foreground">
-        Moda feminina e infantil para todos os momentos
-      </div>
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <Link to="/" aria-label="Página inicial" className="flex items-center">
@@ -42,6 +42,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <ul className="mt-2 space-y-1 text-muted-foreground">
               <li><Link to="/trocas">Trocas e devoluções</Link></li>
               <li><Link to="/quem-somos">Quem somos</Link></li>
+              <li><Link to="/ajuda">Atendimento</Link></li>
+              <li><Link to="/privacidade">Privacidade</Link></li>
             </ul>
           </div>
           <div className="text-sm text-muted-foreground">
@@ -53,6 +55,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <p>Rua Monte Agudo, 428, Comendador Soares — Nova Iguaçu</p>
             </div>
           </div>
+        </div>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 border-t border-border px-6 py-6 text-sm">
+          <div>
+            <div className="flex items-center gap-2" aria-label="5 estrelas, 139 avaliações informadas pela loja">
+              <span className="flex gap-0.5 text-primary" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i} size={17} fill="currentColor" />)}</span>
+              <span className="font-medium">5 estrelas · 139 avaliações</span>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">Avaliações informadas pela loja</p>
+          </div>
+          <PaymentMarks />
+          <SecureMark />
         </div>
       </footer>
     </div>
