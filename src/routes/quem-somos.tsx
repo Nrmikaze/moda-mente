@@ -5,7 +5,7 @@ export const Route = createFileRoute("/quem-somos")({
   head: () => ({
     meta: [
       { title: "Quem Somos | Nossa História" },
-      { name: "description", content: "Conheça nossa história: moda leve e atemporal para mulheres e crianças." },
+      { name: "description", content: "Conheça nossa história e encontre nosso Instagram, e-mail e endereço em Nova Iguaçu." },
       { property: "og:title", content: "Quem Somos | Nossa História" },
       { property: "og:description", content: "Nossa história, missão e valores." },
       { property: "og:type", content: "website" },
@@ -36,6 +36,14 @@ function About() {
           </div>
         ))}
       </div>
+      <section className="mx-auto mt-16 max-w-5xl px-6">
+        <h2 className="text-2xl font-semibold">Onde nos encontrar</h2>
+        <div className="mt-5 grid gap-6 border-t border-border pt-6 text-sm sm:grid-cols-3">
+          <div><h3 className="font-semibold">Instagram</h3><a className="mt-2 inline-block text-muted-foreground underline underline-offset-4 hover:text-foreground" href="https://www.instagram.com/mvmodass_/" target="_blank" rel="noreferrer">@Mvmodass_</a></div>
+          <div><h3 className="font-semibold">E-mail</h3><a className="mt-2 inline-block break-all text-muted-foreground underline underline-offset-4 hover:text-foreground" href="mailto:moniquecelestinoluiz@gmail.com">moniquecelestinoluiz@gmail.com</a></div>
+          <div><h3 className="font-semibold">Endereço</h3><p className="mt-2 text-muted-foreground">Rua Monte Agudo, 428, Comendador Soares — Nova Iguaçu</p></div>
+        </div>
+      </section>
     </SiteLayout>
   );
 }

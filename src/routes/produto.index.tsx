@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { categorias, pecas, medidas, type Categoria } from "@/lib/catalogo";
+import { categorias, pecas, medidas, gruposAcessorios, type Categoria } from "@/lib/catalogo";
 
 export const Route = createFileRoute("/produto/")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/produto/")({
   }),
   head: () => ({ meta: [
     { title: "Coleção Feminina, Infantil e Acessórios" },
-    { name: "description", content: "Explore roupas femininas, infantis e acessórios. Escolha a sua peça favorita e consulte os tamanhos." },
+    { name: "description", content: "Explore roupas femininas, infantis, bolsas, joias e sapatos. Escolha a sua peça favorita e consulte os tamanhos." },
     { property: "og:title", content: "Coleção Feminina, Infantil e Acessórios" },
     { property: "og:description", content: "Peças femininas, infantis e acessórios para todos os momentos." },
     { property: "og:type", content: "website" },
@@ -22,6 +22,21 @@ function Colecao() {
   const { categoria: categoriaBusca } = Route.useSearch();
   const categoria = categoriaBusca;
   const lista = categoria ? pecas.filter((p) => p.categoria === categoria) : pecas;
+  const secoes = categoria === "acessorios"
+    ? gruposAcessorios.map((grupo) => ({ titulo: grupo, itens: lista.filter((p) => (p.grupo ?? "Outros acessórios") === grupo) }))
+    : [{ titulo: "", itens: lista }];
+
+  const produtoCard = (peca: (typeof pecas)[number]) => (
+    <article key={peca.slug} className="min-w-0">
+      <Link to="/produto/$slug" params={{ slug: peca.slug }} className="block overflow-hidden rounded-md bg-muted">
+        <img src={peca.imagem} alt={peca.nome} loading="lazy" width={600} height={600} className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105" />
+      </Link>
+      <p className="mt-4 text-xs uppercase text-muted-foreground">{peca.grupo ?? categorias.find((c) => c.id === peca.categoria)?.nome}</p>
+      <h2 className="mt-1 text-lg font-semibold leading-snug">{peca.nome}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{peca.tamanhos.length === 1 ? "Tamanho único" : `Tamanhos ${peca.tamanhos.join(" · ")}`}</p>
+      <Button asChild className="mt-4 w-full"><Link to="/produto/$slug" params={{ slug: peca.slug }}>QUERO ESSE</Link></Button>
+    </article>
+  );
 
   return (
     <SiteLayout>
@@ -37,20 +52,13 @@ function Colecao() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
-          {lista.map((peca) => (
-            <article key={peca.slug} className="min-w-0">
-              <Link to="/produto/$slug" params={{ slug: peca.slug }} className="block overflow-hidden rounded-md bg-muted">
-                <img src={peca.imagem} alt={peca.nome} loading="lazy" width={600} height={600} className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105" />
-              </Link>
-              <p className="mt-4 text-xs uppercase text-muted-foreground">{categorias.find((c) => c.id === peca.categoria)?.nome}</p>
-              <h2 className="mt-1 text-lg font-semibold leading-snug">{peca.nome}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{peca.tamanhos.length === 1 ? "Tamanho único" : `Tamanhos ${peca.tamanhos.join(" · ")}`}</p>
-              <Button asChild className="mt-4 w-full"><Link to="/produto/$slug" params={{ slug: peca.slug }}>QUERO ESSE</Link></Button>
-            </article>
-          ))}
-        </div>
+      <section className="mx-auto max-w-6xl space-y-14 px-6">
+        {secoes.map((secao) => <div key={secao.titulo || "colecao"}>
+          {secao.titulo && <h2 className="mb-6 border-b border-border pb-3 text-2xl font-semibold">{secao.titulo}</h2>}
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
+            {secao.itens.map(produtoCard)}
+          </div>
+        </div>)}
       </section>
 
       <section className="mx-auto max-w-3xl px-6 py-16">

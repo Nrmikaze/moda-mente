@@ -2,7 +2,10 @@
 - [x] Criar vitrines feminina, infantil e acessórios com quatro peças cada
 - [x] Criar página de produto com tamanho e compra pelo WhatsApp
 - [x] Conferir navegação e visual em celular e computador
-- [ ] Adicionar central de atendimento no topo com seis assuntos e página de privacidade
-- [ ] Mostrar cinco estrelas e 139 avaliações informadas pela loja no rodapé
-- [ ] Mostrar segurança e símbolos de Pix, crédito e débito sem nomes escritos
-- [ ] Conferir a navegação e a apresentação em celular e computador
+- [x] Adicionar central de atendimento no topo com seis assuntos e página de privacidade
+- [x] Mostrar cinco estrelas e 139 avaliações informadas pela loja no rodapé
+- [x] Mostrar segurança e símbolos de Pix, crédito e débito sem nomes escritos
+- [x] Conferir a navegação e a apresentação em celular e computador
+- [x] Remover faixa preta e adicionar Atendimento com horário e telefone
+- [x] Mostrar Instagram, e-mail e endereço em Quem Somos
+- [x] Ampliar a coleção com fileiras de bolsas, joias e sapatos, inclusive ao filtrar Acessórios
