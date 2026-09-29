@@ -6,3 +6,6 @@
 - [ ] Mostrar cinco estrelas e 139 avaliações informadas pela loja no rodapé
 - [ ] Mostrar segurança e símbolos de Pix, crédito e débito sem nomes escritos
 - [ ] Conferir a navegação e a apresentação em celular e computador
+- [ ] Remover faixa preta e adicionar Atendimento com horário e telefone
+- [ ] Mostrar Instagram, e-mail e endereço em Quem Somos
+- [ ] Ampliar a coleção com fileiras de bolsas, joias e sapatos, inclusive ao filtrar Acessórios
