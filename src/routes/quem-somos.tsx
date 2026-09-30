@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHeader } from "@/components/SiteLayout";
+import { siInstagram, siGmail } from "simple-icons";
 
 export const Route = createFileRoute("/quem-somos")({
   head: () => ({
@@ -39,8 +40,8 @@ function About() {
       <section className="mx-auto mt-16 max-w-5xl px-6">
         <h2 className="text-2xl font-semibold">Onde nos encontrar</h2>
         <div className="mt-5 grid gap-6 border-t border-border pt-6 text-sm sm:grid-cols-3">
-          <div><h3 className="font-semibold">Instagram</h3><a className="mt-2 inline-block text-muted-foreground underline underline-offset-4 hover:text-foreground" href="https://www.instagram.com/mvmodass_/" target="_blank" rel="noreferrer">@Mvmodass_</a></div>
-          <div><h3 className="font-semibold">E-mail</h3><a className="mt-2 inline-block break-all text-muted-foreground underline underline-offset-4 hover:text-foreground" href="mailto:moniquecelestinoluiz@gmail.com">moniquecelestinoluiz@gmail.com</a></div>
+          <div><h3 className="font-semibold">Instagram</h3><a className="mt-3 flex items-center gap-3 text-muted-foreground underline underline-offset-4 hover:text-foreground" href="https://www.instagram.com/mvmodass_/" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0 fill-current text-primary" role="img" aria-label="Instagram"><path d={siInstagram.path} /></svg><span>@Mvmodass_</span></a></div>
+          <div><h3 className="font-semibold">E-mail</h3><a className="mt-3 flex items-center gap-3 text-muted-foreground underline underline-offset-4 hover:text-foreground" href="mailto:moniquecelestinoluiz@gmail.com"><svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0 fill-current text-primary" role="img" aria-label="Gmail"><path d={siGmail.path} /></svg><span className="break-all">moniquecelestinoluiz@gmail.com</span></a></div>
           <div><h3 className="font-semibold">Endereço</h3><p className="mt-2 text-muted-foreground">Rua Monte Agudo, 428, Comendador Soares — Nova Iguaçu</p></div>
         </div>
       </section>

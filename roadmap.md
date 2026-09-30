@@ -9,3 +9,5 @@
 - [x] Remover faixa preta e adicionar Atendimento com horário e telefone
 - [x] Mostrar Instagram, e-mail e endereço em Quem Somos
 - [x] Ampliar a coleção com fileiras de bolsas, joias e sapatos, inclusive ao filtrar Acessórios
+- [x] Deixar a coleção com cinco fileiras, atualizar medidas e incluir aviso após a tabela
+- [x] Destacar Instagram e Gmail em Quem Somos e atualizar a política de privacidade
