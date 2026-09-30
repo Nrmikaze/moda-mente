@@ -7,9 +7,9 @@ import { PaymentMarks, SecureMark } from "@/components/PaymentMarks";
 const nav = [
   { to: "/", label: "Início" },
   { to: "/produto", label: "Coleção" },
-  { to: "/quem-somos", label: "Quem Somos" },
-  { to: "/trocas", label: "Trocas" },
   { to: "/ajuda", label: "Atendimento" },
+  { to: "/trocas", label: "Trocas" },
+  { to: "/quem-somos", label: "Quem Somos" },
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {

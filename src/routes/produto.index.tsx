@@ -34,7 +34,6 @@ function Colecao() {
       </Link>
       <p className="mt-4 text-xs uppercase text-muted-foreground">{peca.grupo ?? categorias.find((c) => c.id === peca.categoria)?.nome}</p>
       <h2 className="mt-1 text-lg font-semibold leading-snug">{peca.nome}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">{peca.tamanhos.length === 1 ? "Tamanho único" : `Tamanhos ${peca.tamanhos.join(" · ")}`}</p>
       <Button asChild className="mt-4 w-full"><Link to="/produto/$slug" params={{ slug: peca.slug }}>QUERO ESSE</Link></Button>
     </article>
   );
