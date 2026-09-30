@@ -6,10 +6,6 @@ import inf1 from "@/assets/products/infantil-1.jpg";
 import inf2 from "@/assets/products/infantil-2.jpg";
 import inf3 from "@/assets/products/infantil-3.jpg";
 import inf4 from "@/assets/products/infantil-4.jpg";
-import acc1 from "@/assets/products/acessorios-1.jpg";
-import acc2 from "@/assets/products/acessorios-2.jpg";
-import acc3 from "@/assets/products/acessorios-3.jpg";
-import acc4 from "@/assets/products/acessorios-4.jpg";
 import bolsa1 from "@/assets/products/bolsas-1.jpg";
 import bolsa2 from "@/assets/products/bolsas-2.jpg";
 import bolsa3 from "@/assets/products/bolsas-3.jpg";
@@ -30,7 +26,7 @@ export const categorias = [
 ] as const;
 
 export type Categoria = (typeof categorias)[number]["id"];
-export const gruposAcessorios = ["Bolsas", "Joias", "Sapatos", "Outros acessórios"] as const;
+export const gruposAcessorios = ["Bolsas", "Joias", "Sapatos"] as const;
 
 type Peca = {
   slug: string;
@@ -52,10 +48,6 @@ export const pecas: Peca[] = [
   { slug: "conjunto-listrado", nome: "Conjunto Listrado", categoria: "infantil", imagem: inf2, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Uma combinação descomplicada para acompanhar as brincadeiras e descobertas de todos os dias.", dica: "Vai bem com tênis para passeios ao ar livre." },
   { slug: "jardineira-jeans", nome: "Jardineira Jeans", categoria: "infantil", imagem: inf3, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Um visual divertido e prático, perfeito para montar combinações diferentes ao longo do ano.", dica: "Use com camiseta clara e tênis." },
   { slug: "blusa-e-saia-infantil", nome: "Blusa e Saia Infantil", categoria: "infantil", imagem: inf4, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Uma proposta delicada para ocasiões especiais e momentos para guardar na memória.", dica: "Complete com sapatilhas ou tênis." },
-  { slug: "bolsa-preta", nome: "Bolsa Preta", categoria: "acessorios", grupo: "Bolsas", imagem: acc1, tamanhos: ["Único"], descricao: "Uma bolsa de linhas clássicas para levar o essencial e finalizar diferentes produções.", dica: "Combine com peças claras para criar contraste." },
-  { slug: "argolas-douradas", nome: "Argolas Douradas", categoria: "acessorios", grupo: "Joias", imagem: acc2, tamanhos: ["Único"], descricao: "Um detalhe luminoso que acompanha looks do dia a dia ou de ocasiões especiais.", dica: "Use com o cabelo preso para destacar as argolas." },
-  { slug: "cinto-preto", nome: "Cinto Preto", categoria: "acessorios", imagem: acc3, tamanhos: ["P", "M", "G"], descricao: "Um acabamento elegante para marcar a cintura e dar um toque extra ao visual.", dica: "Experimente sobre vestidos ou com calças de cintura alta." },
-  { slug: "laco-de-cabelo", nome: "Laço de Cabelo", categoria: "acessorios", imagem: acc4, tamanhos: ["Único"], descricao: "O toque delicado para arrematar penteados e trazer charme às produções.", dica: "Fica lindo com rabo de cavalo ou meio preso." },
   { slug: "bolsa-de-ombro-preta", nome: "Bolsa de Ombro Preta", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa1, tamanhos: ["Único"], descricao: "Bolsa estruturada preta com fecho dourado, feita para acompanhar produções do dia à noite.", dica: "Combine com jeans ou alfaiataria." },
   { slug: "bolsa-transversal-clara", nome: "Bolsa Transversal Clara", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa2, tamanhos: ["Único"], descricao: "Modelo compacto em tom claro com textura trançada e alça transversal para levar o essencial.", dica: "Aposte em looks leves para passear." },
   { slug: "bolsa-sacola-vinho", nome: "Bolsa Sacola Vinho", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa3, tamanhos: ["Único"], descricao: "Bolsa espaçosa em tom vinho, com alças longas e visual elegante para a rotina.", dica: "Dá um ponto de cor aos looks neutros." },
@@ -71,8 +63,10 @@ export const pecas: Peca[] = [
 ];
 
 export const medidas = [
-  ["P", "84–88", "68–72", "92–96"],
-  ["M", "89–93", "73–77", "97–101"],
-  ["G", "94–99", "78–83", "102–107"],
-  ["GG", "100–105", "84–89", "108–113"],
+  ["P", "80–86", "62–68", "88–94"],
+  ["M", "87–94", "69–76", "95–102"],
+  ["G", "95–102", "77–84", "103–110"],
+  ["GG", "103–110", "85–92", "111–118"],
+  ["XGG", "111–118", "93–100", "119–126"],
+  ["XXGG", "119–126", "101–108", "127–134"],
 ];

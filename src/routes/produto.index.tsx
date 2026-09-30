@@ -21,10 +21,11 @@ export const Route = createFileRoute("/produto/")({
 function Colecao() {
   const { categoria: categoriaBusca } = Route.useSearch();
   const categoria = categoriaBusca;
-  const lista = categoria ? pecas.filter((p) => p.categoria === categoria) : pecas;
-  const secoes = categoria === "acessorios"
-    ? gruposAcessorios.map((grupo) => ({ titulo: grupo, itens: lista.filter((p) => (p.grupo ?? "Outros acessórios") === grupo) }))
-    : [{ titulo: "", itens: lista }];
+  const secoes = [
+    { titulo: "Feminino adulto", itens: pecas.filter((p) => p.categoria === "feminino") },
+    { titulo: "Infantil", itens: pecas.filter((p) => p.categoria === "infantil") },
+    ...gruposAcessorios.map((grupo) => ({ titulo: grupo, itens: pecas.filter((p) => p.grupo === grupo) })),
+  ].filter((secao) => !categoria || (categoria === "acessorios" ? gruposAcessorios.some((grupo) => grupo === secao.titulo) : secao.titulo === (categoria === "feminino" ? "Feminino adulto" : "Infantil")));
 
   const produtoCard = (peca: (typeof pecas)[number]) => (
     <article key={peca.slug} className="min-w-0">
@@ -54,7 +55,7 @@ function Colecao() {
 
       <section className="mx-auto max-w-6xl space-y-14 px-6">
         {secoes.map((secao) => <div key={secao.titulo || "colecao"}>
-          {secao.titulo && <h2 className="mb-6 border-b border-border pb-3 text-2xl font-semibold">{secao.titulo}</h2>}
+           <h2 className="mb-6 border-b border-border pb-3 text-2xl font-semibold">{secao.titulo}</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
             {secao.itens.map(produtoCard)}
           </div>
@@ -69,6 +70,13 @@ function Colecao() {
             <thead className="bg-secondary"><tr>{["Tamanho", "Busto", "Cintura", "Quadril"].map((h) => <th key={h} className="p-3">{h}</th>)}</tr></thead>
             <tbody>{medidas.map((r) => <tr key={r[0]} className="border-t border-border">{r.map((c, i) => <td key={i} className="p-3">{c}</td>)}</tr>)}</tbody>
           </table>
+        </div>
+        <div className="mt-12 space-y-4 border-t border-border pt-8 text-muted-foreground leading-relaxed">
+          <h2 className="text-2xl font-semibold text-foreground">Temos muito mais para você!</h2>
+          <p>As peças apresentadas em nosso site são apenas uma amostra de algumas das roupas disponíveis em nossa loja. Temos muito mais opções de modelos, tamanhos, cores e estilos esperando por você!</p>
+          <p>Para conhecer todos os itens disponíveis, basta entrar em contato conosco pelo WhatsApp ou visitar nossa loja pessoalmente. Nossa equipe estará à disposição para informar sobre as peças, disponibilidade e demais detalhes.</p>
+          <p>Entre em contato pelo WhatsApp ou venha nos visitar e confira tudo o que temos para oferecer!</p>
+          <Button asChild><a href="https://wa.me/5521964656323" target="_blank" rel="noreferrer">Fale pelo WhatsApp</a></Button>
         </div>
       </section>
     </SiteLayout>
