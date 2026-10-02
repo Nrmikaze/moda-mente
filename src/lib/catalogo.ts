@@ -34,6 +34,7 @@ type Peca = {
   categoria: Categoria;
   grupo?: (typeof gruposAcessorios)[number];
   imagem: string;
+  foco?: string;
   tamanhos: string[];
   descricao: string;
   dica: string;
@@ -42,7 +43,7 @@ type Peca = {
 export const pecas: Peca[] = [
   { slug: "conjunto-dia-de-sol", nome: "Conjunto Dia de Sol", categoria: "feminino", imagem: conjSol.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Cropped tomara-que-caia com saia de amarração na lateral, em branco. O conjunto certo para brilhar em dias quentes, do passeio ao fim de tarde.", dica: "Use com clog ou sandália rasteira e acessórios dourados." },
   { slug: "vestido-charme-branco", nome: "Vestido Charme Branco", categoria: "feminino", imagem: vestCharme.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Vestido curto branco com decote halter e recorte na cintura, aquele modelo que veste bem e chama atenção sem esforço.", dica: "Fica lindo com bolsa dourada e sandália de salto fino." },
-  { slug: "conjunto-paixao", nome: "Conjunto Paixão", categoria: "feminino", imagem: conjPaixao.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Top em decote halter com detalhe dourado e saia longa sirene em vermelho. Uma produção pronta para ocasiões especiais.", dica: "Complete com braceletes dourados e sandália de tiras." },
+  { slug: "conjunto-paixao", nome: "Conjunto Paixão", categoria: "feminino", imagem: conjPaixao.url, foco: "center 30%", tamanhos: ["P", "M", "G", "GG"], descricao: "Top em decote halter com detalhe dourado e saia longa sirene em vermelho. Uma produção pronta para ocasiões especiais.", dica: "Complete com braceletes dourados e sandália de tiras." },
   { slug: "vestido-encanto", nome: "Vestido Encanto", categoria: "feminino", imagem: vestEncanto.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Vestido midi vermelho em tricô canelado, com costas em amarração cruzada e fenda discreta. Elegante do jantar à festa.", dica: "Use com sandália de amarração e bolsa de palha." },
   { slug: "vestido-infantil-claro", nome: "Vestido Infantil Claro", categoria: "infantil", imagem: inf1, tamanhos: ["2", "4", "6", "8", "10"], descricao: "Um vestido cheio de movimento para acompanhar as pequenas em dias de passeio e celebração.", dica: "Combine com sapatilhas para um look delicado." },
   { slug: "conjunto-listrado", nome: "Conjunto Listrado", categoria: "infantil", imagem: inf2, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Uma combinação descomplicada para acompanhar as brincadeiras e descobertas de todos os dias.", dica: "Vai bem com tênis para passeios ao ar livre." },
