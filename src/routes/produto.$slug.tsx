@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { categorias, pecas, medidas } from "@/lib/catalogo";
@@ -25,6 +25,42 @@ export const Route = createFileRoute("/produto/$slug")({
   component: Detalhe,
 });
 
+function ZoomImagem({ src, alt }: { src: string; alt: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [origem, setOrigem] = useState("50% 50%");
+  const [ativo, setAtivo] = useState(false);
+
+  const mover = (clientX: number, clientY: number) => {
+    const caixa = ref.current?.getBoundingClientRect();
+    if (!caixa) return;
+    const x = Math.min(Math.max((clientX - caixa.left) / caixa.width, 0), 1) * 100;
+    const y = Math.min(Math.max((clientY - caixa.top) / caixa.height, 0), 1) * 100;
+    setOrigem(`${x}% ${y}%`);
+  };
+
+  return (
+    <div
+      ref={ref}
+      className="cursor-zoom-in touch-none overflow-hidden rounded-md bg-muted"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setAtivo(true); }}
+      onPointerLeave={() => setAtivo(false)}
+      onPointerDown={(e) => { setAtivo(true); mover(e.clientX, e.clientY); }}
+      onPointerUp={() => { setAtivo(false); }}
+      onPointerMove={(e) => { if (e.pointerType === "mouse" || ativo) mover(e.clientX, e.clientY); }}
+    >
+      <img
+        src={src}
+        alt={alt}
+        width={600}
+        height={600}
+        draggable={false}
+        className="aspect-square w-full select-none object-cover transition-transform duration-200 ease-out"
+        style={{ transformOrigin: origem, transform: ativo ? "scale(1.8)" : "scale(1)" }}
+      />
+    </div>
+  );
+}
+
 function Detalhe() {
   const { peca } = Route.useLoaderData();
   const [tamanho, setTamanho] = useState("");
@@ -37,7 +73,7 @@ function Detalhe() {
         <Link to="/produto" search={{ categoria: peca.categoria }} className="text-sm text-muted-foreground hover:text-foreground">← Voltar para {categoria?.nome}</Link>
       </div>
       <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-12 pt-8 md:grid-cols-2 md:gap-16">
-        <div className="overflow-hidden rounded-md bg-muted"><img src={peca.imagem} alt={peca.nome} width={600} height={600} className="aspect-square w-full object-cover" /></div>
+        <ZoomImagem src={peca.imagem} alt={peca.nome} />
         <div className="md:py-4">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{categoria?.nome}</p>
           <h1 className="mt-3 text-4xl font-semibold">{peca.nome}</h1>
