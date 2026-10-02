@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { categorias, pecas, medidas } from "@/lib/catalogo";
@@ -37,7 +37,7 @@ function Detalhe() {
         <Link to="/produto" search={{ categoria: peca.categoria }} className="text-sm text-muted-foreground hover:text-foreground">← Voltar para {categoria?.nome}</Link>
       </div>
       <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-12 pt-8 md:grid-cols-2 md:gap-16">
-        <div className="overflow-hidden rounded-md bg-muted"><img src={peca.imagem} alt={peca.nome} width={600} height={600} className="aspect-square w-full object-cover" /></div>
+        <ZoomImagem src={peca.imagem} alt={peca.nome} />
         <div className="md:py-4">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{categoria?.nome}</p>
           <h1 className="mt-3 text-4xl font-semibold">{peca.nome}</h1>
