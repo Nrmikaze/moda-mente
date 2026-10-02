@@ -1,7 +1,7 @@
-import fem1 from "@/assets/products/feminino-1.jpg";
-import fem2 from "@/assets/products/feminino-2.jpg";
-import fem3 from "@/assets/products/feminino-3.jpg";
-import fem4 from "@/assets/products/feminino-4.jpg";
+import conjSol from "@/assets/products/conjunto-dia-de-sol.jpg.asset.json";
+import vestCharme from "@/assets/products/vestido-charme-branco.jpg.asset.json";
+import conjPaixao from "@/assets/products/conjunto-paixao.jpg.asset.json";
+import vestEncanto from "@/assets/products/vestido-encanto.jpg.asset.json";
 import inf1 from "@/assets/products/infantil-1.jpg";
 import inf2 from "@/assets/products/infantil-2.jpg";
 import inf3 from "@/assets/products/infantil-3.jpg";
@@ -40,10 +40,10 @@ type Peca = {
 };
 
 export const pecas: Peca[] = [
-  { slug: "vestido-midi-preto", nome: "Vestido Midi Preto", categoria: "feminino", imagem: fem1, tamanhos: ["P", "M", "G", "GG"], descricao: "Uma silhueta leve e elegante para usar do dia à noite. A modelagem midi combina com produções casuais ou mais arrumadas.", dica: "Combine com sapatilhas durante o dia ou salto para sair." },
-  { slug: "camisa-branca", nome: "Camisa Branca", categoria: "feminino", imagem: fem2, tamanhos: ["P", "M", "G", "GG"], descricao: "Um clássico versátil para compor looks com personalidade. Vai bem com peças de alfaiataria ou jeans.", dica: "Use aberta como sobreposição ou por dentro da calça." },
-  { slug: "blazer-preto", nome: "Blazer Preto", categoria: "feminino", imagem: fem3, tamanhos: ["P", "M", "G", "GG"], descricao: "A terceira peça que transforma o visual sem esforço, com uma proposta elegante e fácil de combinar.", dica: "Experimente com uma camiseta básica e calça reta." },
-  { slug: "cardigan-claro", nome: "Cardigan Claro", categoria: "feminino", imagem: fem4, tamanhos: ["P", "M", "G", "GG"], descricao: "Um toque delicado para os dias em que você quer se sentir confortável sem abrir mão do estilo.", dica: "Fica lindo com saia midi ou jeans." },
+  { slug: "conjunto-dia-de-sol", nome: "Conjunto Dia de Sol", categoria: "feminino", imagem: conjSol.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Cropped tomara-que-caia com saia de amarração na lateral, em branco. O conjunto certo para brilhar em dias quentes, do passeio ao fim de tarde.", dica: "Use com clog ou sandália rasteira e acessórios dourados." },
+  { slug: "vestido-charme-branco", nome: "Vestido Charme Branco", categoria: "feminino", imagem: vestCharme.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Vestido curto branco com decote halter e recorte na cintura, aquele modelo que veste bem e chama atenção sem esforço.", dica: "Fica lindo com bolsa dourada e sandália de salto fino." },
+  { slug: "conjunto-paixao", nome: "Conjunto Paixão", categoria: "feminino", imagem: conjPaixao.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Top em decote halter com detalhe dourado e saia longa sirene em vermelho. Uma produção pronta para ocasiões especiais.", dica: "Complete com braceletes dourados e sandália de tiras." },
+  { slug: "vestido-encanto", nome: "Vestido Encanto", categoria: "feminino", imagem: vestEncanto.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Vestido midi vermelho em tricô canelado, com costas em amarração cruzada e fenda discreta. Elegante do jantar à festa.", dica: "Use com sandália de amarração e bolsa de palha." },
   { slug: "vestido-infantil-claro", nome: "Vestido Infantil Claro", categoria: "infantil", imagem: inf1, tamanhos: ["2", "4", "6", "8", "10"], descricao: "Um vestido cheio de movimento para acompanhar as pequenas em dias de passeio e celebração.", dica: "Combine com sapatilhas para um look delicado." },
   { slug: "conjunto-listrado", nome: "Conjunto Listrado", categoria: "infantil", imagem: inf2, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Uma combinação descomplicada para acompanhar as brincadeiras e descobertas de todos os dias.", dica: "Vai bem com tênis para passeios ao ar livre." },
   { slug: "jardineira-jeans", nome: "Jardineira Jeans", categoria: "infantil", imagem: inf3, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Um visual divertido e prático, perfeito para montar combinações diferentes ao longo do ano.", dica: "Use com camiseta clara e tênis." },
