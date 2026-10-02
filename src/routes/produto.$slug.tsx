@@ -25,6 +25,42 @@ export const Route = createFileRoute("/produto/$slug")({
   component: Detalhe,
 });
 
+function ZoomImagem({ src, alt }: { src: string; alt: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [origem, setOrigem] = useState("50% 50%");
+  const [ativo, setAtivo] = useState(false);
+
+  const mover = (clientX: number, clientY: number) => {
+    const caixa = ref.current?.getBoundingClientRect();
+    if (!caixa) return;
+    const x = Math.min(Math.max((clientX - caixa.left) / caixa.width, 0), 1) * 100;
+    const y = Math.min(Math.max((clientY - caixa.top) / caixa.height, 0), 1) * 100;
+    setOrigem(`${x}% ${y}%`);
+  };
+
+  return (
+    <div
+      ref={ref}
+      className="cursor-zoom-in touch-none overflow-hidden rounded-md bg-muted"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setAtivo(true); }}
+      onPointerLeave={() => setAtivo(false)}
+      onPointerDown={(e) => { setAtivo(true); mover(e.clientX, e.clientY); }}
+      onPointerUp={() => { setAtivo(false); }}
+      onPointerMove={(e) => { if (e.pointerType === "mouse" || ativo) mover(e.clientX, e.clientY); }}
+    >
+      <img
+        src={src}
+        alt={alt}
+        width={600}
+        height={600}
+        draggable={false}
+        className="aspect-square w-full select-none object-cover transition-transform duration-200 ease-out"
+        style={{ transformOrigin: origem, transform: ativo ? "scale(1.8)" : "scale(1)" }}
+      />
+    </div>
+  );
+}
+
 function Detalhe() {
   const { peca } = Route.useLoaderData();
   const [tamanho, setTamanho] = useState("");
