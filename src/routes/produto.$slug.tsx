@@ -25,7 +25,7 @@ export const Route = createFileRoute("/produto/$slug")({
   component: Detalhe,
 });
 
-function ZoomImagem({ src, alt, foco }: { src: string; alt: string; foco?: string }) {
+function ZoomImagem({ src, alt, foco }: { src: string; alt: string; foco?: string | undefined }) {
   const ref = useRef<HTMLDivElement>(null);
   const [origem, setOrigem] = useState("50% 50%");
   const [ativo, setAtivo] = useState(false);
