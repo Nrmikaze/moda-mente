@@ -2,14 +2,14 @@ import conjSol from "@/assets/products/conjunto-dia-de-sol.jpg.asset.json";
 import vestCharme from "@/assets/products/vestido-charme-branco.jpg.asset.json";
 import conjPaixao from "@/assets/products/conjunto-paixao.jpg.asset.json";
 import vestEncanto from "@/assets/products/vestido-encanto.jpg.asset.json";
-import inf1 from "@/assets/products/infantil-1.jpg";
-import inf2 from "@/assets/products/infantil-2.jpg";
-import inf3 from "@/assets/products/infantil-3.jpg";
-import inf4 from "@/assets/products/infantil-4.jpg";
-import bolsa1 from "@/assets/products/bolsas-1.jpg";
-import bolsa2 from "@/assets/products/bolsas-2.jpg";
-import bolsa3 from "@/assets/products/bolsas-3.jpg";
-import bolsa4 from "@/assets/products/bolsas-4.jpg";
+import inf1 from "@/assets/products/roupa-infantil-1.png.asset.json";
+import inf2 from "@/assets/products/roupa-infantil-2.png.asset.json";
+import inf3 from "@/assets/products/roupa-infantil-3.png.asset.json";
+import inf4 from "@/assets/products/roupa-infantil-4.png.asset.json";
+import bolsa1 from "@/assets/products/bolsa-anandra-1.png.asset.json";
+import bolsa2 from "@/assets/products/bolsa-anandra-2.png.asset.json";
+import bolsa3 from "@/assets/products/bolsa-anandra-3.png.asset.json";
+import bolsa4 from "@/assets/products/bolsa-anandra-4.png.asset.json";
 import joia1 from "@/assets/products/joias-1.jpg";
 import joia2 from "@/assets/products/joias-2.jpg";
 import joia3 from "@/assets/products/joias-3.jpg";
@@ -45,14 +45,14 @@ export const pecas: Peca[] = [
   { slug: "vestido-charme-branco", nome: "Vestido Charme Branco", categoria: "feminino", imagem: vestCharme.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Vestido curto branco com decote halter e recorte na cintura, aquele modelo que veste bem e chama atenção sem esforço.", dica: "Fica lindo com bolsa dourada e sandália de salto fino." },
   { slug: "conjunto-paixao", nome: "Conjunto Paixão", categoria: "feminino", imagem: conjPaixao.url, foco: "center 30%", tamanhos: ["P", "M", "G", "GG"], descricao: "Top em decote halter com detalhe dourado e saia longa sirene em vermelho. Uma produção pronta para ocasiões especiais.", dica: "Complete com braceletes dourados e sandália de tiras." },
   { slug: "vestido-encanto", nome: "Vestido Encanto", categoria: "feminino", imagem: vestEncanto.url, tamanhos: ["P", "M", "G", "GG"], descricao: "Vestido midi vermelho em tricô canelado, com costas em amarração cruzada e fenda discreta. Elegante do jantar à festa.", dica: "Use com sandália de amarração e bolsa de palha." },
-  { slug: "vestido-infantil-claro", nome: "Vestido Infantil Claro", categoria: "infantil", imagem: inf1, tamanhos: ["2", "4", "6", "8", "10"], descricao: "Um vestido cheio de movimento para acompanhar as pequenas em dias de passeio e celebração.", dica: "Combine com sapatilhas para um look delicado." },
-  { slug: "conjunto-listrado", nome: "Conjunto Listrado", categoria: "infantil", imagem: inf2, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Uma combinação descomplicada para acompanhar as brincadeiras e descobertas de todos os dias.", dica: "Vai bem com tênis para passeios ao ar livre." },
-  { slug: "jardineira-jeans", nome: "Jardineira Jeans", categoria: "infantil", imagem: inf3, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Um visual divertido e prático, perfeito para montar combinações diferentes ao longo do ano.", dica: "Use com camiseta clara e tênis." },
-  { slug: "blusa-e-saia-infantil", nome: "Blusa e Saia Infantil", categoria: "infantil", imagem: inf4, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Uma proposta delicada para ocasiões especiais e momentos para guardar na memória.", dica: "Complete com sapatilhas ou tênis." },
-  { slug: "bolsa-de-ombro-preta", nome: "Bolsa de Ombro Preta", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa1, tamanhos: ["Único"], descricao: "Bolsa estruturada preta com fecho dourado, feita para acompanhar produções do dia à noite.", dica: "Combine com jeans ou alfaiataria." },
-  { slug: "bolsa-transversal-clara", nome: "Bolsa Transversal Clara", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa2, tamanhos: ["Único"], descricao: "Modelo compacto em tom claro com textura trançada e alça transversal para levar o essencial.", dica: "Aposte em looks leves para passear." },
-  { slug: "bolsa-sacola-vinho", nome: "Bolsa Sacola Vinho", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa3, tamanhos: ["Único"], descricao: "Bolsa espaçosa em tom vinho, com alças longas e visual elegante para a rotina.", dica: "Dá um ponto de cor aos looks neutros." },
-  { slug: "bolsa-de-mao-taupe", nome: "Bolsa de Mão Taupe", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa4, tamanhos: ["Único"], descricao: "Bolsa de mão compacta em tom neutro, com estrutura delicada e acabamento versátil.", dica: "Leve com vestido ou conjunto de alfaiataria." },
+  { slug: "roupa-infantil-1", nome: "Roupa Infantil", categoria: "infantil", imagem: inf1.url, tamanhos: ["2", "4", "6", "8", "10"], descricao: "Conjuntinho preto com regata canelada e detalhe de amarração na lateral, confortável para brincar e passear com muito estilo.", dica: "Vai bem com tênis ou sandalinha." },
+  { slug: "roupa-infantil-2", nome: "Roupa Infantil", categoria: "infantil", imagem: inf2.url, tamanhos: ["2", "4", "6", "8", "10"], descricao: "Vestidinho vermelho com botõezinhos dourados e alças delicadas, perfeito para celebrações e dias especiais.", dica: "Combine com sandalinha vermelha para um look encantador." },
+  { slug: "roupa-infantil-3", nome: "Roupa Infantil", categoria: "infantil", imagem: inf3.url, tamanhos: ["2", "4", "6", "8", "10"], descricao: "Macacão estampado em tom coral com capas nos ombros e cintinho, cheio de personalidade para o dia a dia.", dica: "Use com sapatilha ou tênis claro." },
+  { slug: "roupa-infantil-4", nome: "Roupa Infantil", categoria: "infantil", imagem: inf4.url, tamanhos: ["2", "4", "6", "8", "10", "12"], descricao: "Conjunto alegre com blusinha de estampa divertida e pantalona listrada, livre para correr e brincar à vontade.", dica: "Fica lindo com tênis branco." },
+  { slug: "bolsa-anandra-1", nome: "Bolsa Anandra", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa1.url, tamanhos: ["Único"], descricao: "Bolsa em couro caramelo com alças longas, bolso frontal com zíper e acabamento em dois tons. Espaçosa para a rotina.", dica: "Dá um ponto de cor aos looks neutros." },
+  { slug: "bolsa-anandra-2", nome: "Bolsa Anandra", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa2.url, tamanhos: ["Único"], descricao: "Bolsa preta estruturada com costuras em contraste e detalhes de fivela, elegante do trabalho ao passeio.", dica: "Combine com jeans ou alfaiataria." },
+  { slug: "bolsa-anandra-3", nome: "Bolsa Anandra", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa3.url, tamanhos: ["Único"], descricao: "Bolsa transversal em couro vinho com dois bolsos com zíper e alça ajustável, prática para levar o essencial.", dica: "Aposte em looks leves para passear." },
+  { slug: "bolsa-anandra-4", nome: "Bolsa Anandra", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa4.url, tamanhos: ["Único"], descricao: "Bolsa compacta em tom areia com fecho dourado e alça transversal, delicada e versátil para qualquer ocasião.", dica: "Leve com vestido ou conjunto de alfaiataria." },
   { slug: "brincos-argolas-douradas", nome: "Brincos de Argola Dourados", categoria: "acessorios", grupo: "Joias", imagem: joia1, tamanhos: ["Único"], descricao: "Argolas douradas com linhas esculturais que iluminam o rosto sem esforço.", dica: "Use com cabelo preso para destacar o acessório." },
   { slug: "colar-de-perolas", nome: "Colar de Pérolas", categoria: "acessorios", grupo: "Joias", imagem: joia2, tamanhos: ["Único"], descricao: "Colar delicado com pérolas e corrente fina para dar um toque clássico à produção.", dica: "Combine com gola aberta ou camisa branca." },
   { slug: "pulseira-de-elos", nome: "Pulseira de Elos", categoria: "acessorios", grupo: "Joias", imagem: joia3, tamanhos: ["Único"], descricao: "Pulseira dourada de elos para acompanhar tanto looks simples quanto ocasiões especiais.", dica: "Use sozinha ou com outras pulseiras finas." },
