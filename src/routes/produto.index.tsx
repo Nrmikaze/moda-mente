@@ -73,7 +73,7 @@ function Colecao() {
         <div className="mt-12 space-y-4 border-t border-border pt-8 text-muted-foreground leading-relaxed">
           <h2 className="text-2xl font-semibold text-foreground">Temos muito mais para você!</h2>
           <p>As peças apresentadas em nosso site são apenas uma amostra de algumas das roupas disponíveis em nossa loja. Temos muito mais opções de modelos, tamanhos, cores e estilos esperando por você!</p>
-          <p>Para conhecer todos os itens disponíveis, basta entrar em contato conosco pelo WhatsApp ou visitar nossa loja pessoalmente. Nossa equipe estará à disposição para informar sobre as peças, disponibilidade e demais detalhes.</p>
+          <p>Para conhecer todos os itens disponíveis, basta entrar em contato conosco pelo WhatsApp, entrar em nosso Instagram ou visitar nossa loja pessoalmente. Nossa equipe estará à disposição para informar sobre as peças, disponibilidade e demais detalhes.</p>
           <p>Entre em contato pelo WhatsApp ou venha nos visitar e confira tudo o que temos para oferecer!</p>
           <Button asChild><a href="https://wa.me/5521964656323" target="_blank" rel="noreferrer">Fale pelo WhatsApp</a></Button>
         </div>
