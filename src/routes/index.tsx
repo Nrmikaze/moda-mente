@@ -3,7 +3,7 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero.jpg";
 import fem from "@/assets/products/conjunto-dia-de-sol.jpg.asset.json";
-import inf from "@/assets/products/infantil-1.jpg";
+import inf from "@/assets/products/roupa-infantil-2.png.asset.json";
 import bas from "@/assets/products/acessorios-1.jpg";
 
 export const Route = createFileRoute("/")({
