@@ -6,7 +6,7 @@ import { medidas } from "@/lib/catalogo";
 export const Route = createFileRoute("/ajuda")({
   head: () => ({ meta: [
     { title: "Central de Atendimento | Dúvidas sobre sua compra" },
-    { name: "description", content: "Atendimento de segunda a sexta, das 8h às 16h. Tire dúvidas pelo telefone e consulte compras, tamanhos e políticas." },
+    { name: "description", content: "Atendimento online pelo WhatsApp e atendimento presencial na loja. Tire dúvidas sobre compras, tamanhos e políticas." },
     { property: "og:title", content: "Central de Atendimento | Dúvidas sobre sua compra" },
     { property: "og:description", content: "Encontre respostas sobre compras, tamanhos, pagamentos e atendimento." },
     { property: "og:type", content: "website" },
@@ -30,8 +30,9 @@ function Help() {
     <SiteLayout>
       <PageHeader eyebrow="Estamos por aqui" title="Central de Atendimento" intro="Encontre o que precisa para escolher sua próxima peça." />
       <div className="mx-auto max-w-4xl px-6">
-        <section className="mb-8 grid gap-5 border-y border-border py-7 sm:grid-cols-2" aria-label="Horário e telefone do atendimento">
-          <div><h2 className="font-semibold">Horário de atendimento</h2><p className="mt-2 text-muted-foreground">Segunda a sexta, das 8h às 16h</p></div>
+        <section className="mb-8 grid gap-5 border-y border-border py-7 sm:grid-cols-3" aria-label="Horário e telefone do atendimento">
+          <div><h2 className="font-semibold">Atendimento online</h2><p className="mt-2 text-muted-foreground">Segunda a sexta, das 8h às 16h — pelo WhatsApp, Instagram e e-mail</p></div>
+          <div><h2 className="font-semibold">Atendimento presencial</h2><p className="mt-2 text-muted-foreground">Segunda a sábado, das 9h às 17h — na loja</p></div>
           <div><h2 className="font-semibold">Telefone</h2><a className="mt-2 inline-block text-muted-foreground underline underline-offset-4 hover:text-foreground" href="tel:+5521964656323">21-964656323</a></div>
         </section>
         <nav aria-label="Assuntos da central de atendimento" className="grid gap-x-6 gap-y-3 border-y border-border py-6 sm:grid-cols-2">
