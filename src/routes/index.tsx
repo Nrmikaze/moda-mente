@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero.jpg";
 import fem from "@/assets/products/conjunto-dia-de-sol.jpg.asset.json";
 import inf from "@/assets/products/roupa-infantil-2.png.asset.json";
-import bas from "@/assets/products/acessorios-1.jpg";
+import bas from "@/assets/products/bolsa-anandra-1.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +34,7 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/60 via-foreground/20 to-transparent" />
         <div className="absolute inset-0 mx-auto flex max-w-6xl items-center px-6">
           <div className="max-w-lg text-background">
-            <p className="text-xs uppercase tracking-[0.25em]">Nova coleção</p>
+            <p className="text-xs uppercase tracking-[0.25em]">MV Modas</p>
             <h1 className="mt-4 text-5xl font-semibold leading-tight md:text-6xl">Tendência que passa. Estilo que fica.</h1>
             <p className="mt-4 text-lg opacity-90">Peças atemporais para você e para os pequenos — do jeitinho que a vida pede.</p>
             <Button asChild size="lg" className="mt-8"><Link to="/produto" search={{ categoria: undefined }}>Ver coleção</Link></Button>
@@ -57,10 +57,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-secondary">
+      <section className="bg-muted">
         <div className="mx-auto max-w-6xl px-6 py-16 text-center">
           <p className="font-display text-2xl font-semibold">Até 6x sem juros</p>
-          <p className="mt-1 text-secondary-foreground/80">Mais facilidade para renovar seus looks</p>
+          <p className="mt-1 text-muted-foreground">Mais facilidade para renovar seus looks</p>
         </div>
       </section>
     </SiteLayout>
