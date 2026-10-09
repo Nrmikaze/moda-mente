@@ -11,3 +11,4 @@
 - [x] Ampliar a coleção com fileiras de bolsas, joias e sapatos, inclusive ao filtrar Acessórios
 - [x] Deixar a coleção com cinco fileiras, atualizar medidas e incluir aviso após a tabela
 - [x] Destacar Instagram e Gmail em Quem Somos e atualizar a política de privacidade
+- [x] Trocar as fotos da fileira de Bolsas pelas três novas enviadas
