@@ -29,8 +29,9 @@ function Colecao() {
 
   const produtoCard = (peca: (typeof pecas)[number]) => (
     <article key={peca.slug} className="min-w-0">
-      <Link to="/produto/$slug" params={{ slug: peca.slug }} className="block overflow-hidden rounded-md bg-muted">
+      <Link to="/produto/$slug" params={{ slug: peca.slug }} className="relative block overflow-hidden rounded-md bg-muted">
         <img src={peca.imagem} alt={peca.nome} loading="lazy" width={600} height={600} className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105" style={peca.foco ? { objectPosition: peca.foco } : undefined} />
+        {peca.destaque && <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">Destaque</span>}
       </Link>
       <p className="mt-4 text-xs uppercase text-muted-foreground">{peca.grupo ?? categorias.find((c) => c.id === peca.categoria)?.nome}</p>
       <h2 className="mt-1 text-lg font-semibold leading-snug">{peca.nome}</h2>
