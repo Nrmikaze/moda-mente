@@ -12,3 +12,5 @@
 - [x] Deixar a coleção com cinco fileiras, atualizar medidas e incluir aviso após a tabela
 - [x] Destacar Instagram e Gmail em Quem Somos e atualizar a política de privacidade
 - [x] Trocar as fotos da fileira de Bolsas pelas três novas enviadas
+- [x] Trocar fotos da aba Infantil pelas 4 novas (nomes dados, vestido vermelho com selo Destaque)
+- [x] Adicionar 4ª Bolsa Anandra (foto bege ajustada para o padrão das outras)
