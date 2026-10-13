@@ -18,6 +18,14 @@ import sapato1 from "@/assets/products/sapatos-1.jpg";
 import sapato2 from "@/assets/products/sapatos-2.jpg";
 import sapato3 from "@/assets/products/sapatos-3.jpg";
 import sapato4 from "@/assets/products/sapatos-4.jpg";
+import anelEstrela from "@/assets/products/colecao-nova-9.png.asset.json";
+import conjuntoCoracao from "@/assets/products/colecao-nova-10.png.asset.json";
+import correnteElos from "@/assets/products/colecao-nova-11.png.asset.json";
+import correnteDelicada from "@/assets/products/colecao-nova-12.png.asset.json";
+import sandaliaPreta from "@/assets/products/colecao-nova-13.png.asset.json";
+import sandaliaNude from "@/assets/products/colecao-nova-14.png.asset.json";
+import slideVizzano from "@/assets/products/colecao-nova-15.png.asset.json";
+import rasteiraBranca from "@/assets/products/colecao-nova-16.png.asset.json";
 
 export const categorias = [
   { id: "feminino", nome: "Feminino", chamada: "Peças para acompanhar todos os seus momentos." },
@@ -35,6 +43,7 @@ type Peca = {
   grupo?: (typeof gruposAcessorios)[number];
   imagem: string;
   foco?: string;
+  enquadramento?: "inteiro";
   tamanhos: string[];
   destaque?: boolean;
   descricao: string;
@@ -63,6 +72,14 @@ export const pecas: Peca[] = [
   { slug: "sandalia-clara", nome: "Sandália Clara", categoria: "acessorios", grupo: "Sapatos", imagem: sapato2, tamanhos: ["34", "35", "36", "37", "38", "39"], descricao: "Sandália clara de salto baixo e tiras delicadas para passeios e ocasiões especiais.", dica: "Combine com vestido midi ou calça de linho." },
   { slug: "mocassim-vinho", nome: "Mocassim Vinho", categoria: "acessorios", grupo: "Sapatos", imagem: sapato3, tamanhos: ["34", "35", "36", "37", "38", "39"], descricao: "Mocassim em tom vinho com linhas clássicas e personalidade para o cotidiano.", dica: "Experimente com calça reta e camisa." },
   { slug: "tenis-branco", nome: "Tênis Branco", categoria: "acessorios", grupo: "Sapatos", imagem: sapato4, tamanhos: ["34", "35", "36", "37", "38", "39"], descricao: "Tênis branco de desenho minimalista para acompanhar produções casuais.", dica: "Fica ótimo com jeans ou vestido." },
+  { slug: "anel-estrela", nome: "Anel Estrela", categoria: "acessorios", grupo: "Joias", imagem: anelEstrela.url, enquadramento: "inteiro", tamanhos: ["Consultar numeração"], descricao: "Anel em tom dourado com aro trabalhado e detalhe de estrela com pedra clara no centro.", dica: "Combine com acessórios delicados em tom dourado." },
+  { slug: "conjunto-coracao", nome: "Conjunto Coração", categoria: "acessorios", grupo: "Joias", imagem: conjuntoCoracao.url, enquadramento: "inteiro", tamanhos: ["Único"], descricao: "Colar e brincos em formato de coração, em tom dourado e com detalhes brilhantes.", dica: "Use com um decote aberto para destacar o colar." },
+  { slug: "corrente-elos-dourada", nome: "Corrente de Elos Dourada", categoria: "acessorios", grupo: "Joias", imagem: correnteElos.url, enquadramento: "inteiro", tamanhos: ["Único"], descricao: "Corrente em tom dourado com elos arredondados, sem pingente, para completar diferentes produções.", dica: "Use sozinha ou combine com um colar de outro comprimento." },
+  { slug: "corrente-delicada-dourada", nome: "Corrente Delicada Dourada", categoria: "acessorios", grupo: "Joias", imagem: correnteDelicada.url, enquadramento: "inteiro", tamanhos: ["Único"], descricao: "Corrente fina em tom dourado, com desenho delicado e sem pingente.", dica: "Completa looks com camisetas, blusas ou vestidos." },
+  { slug: "sandalia-preta-brilho", nome: "Sandália Preta Brilho", categoria: "acessorios", grupo: "Sapatos", imagem: sandaliaPreta.url, enquadramento: "inteiro", tamanhos: ["Consultar numeração"], descricao: "Sandália preta com acabamento brilhante, salto bloco e tira no tornozelo com fivela.", dica: "Combine com vestidos e conjuntos para ocasiões especiais." },
+  { slug: "sandalia-nude-tiras", nome: "Sandália Nude de Tiras", categoria: "acessorios", grupo: "Sapatos", imagem: sandaliaNude.url, enquadramento: "inteiro", tamanhos: ["Consultar numeração"], descricao: "Sandália nude com tiras cruzadas, salto bloco e fechamento por fivela no tornozelo.", dica: "Combina com jeans, vestidos e peças de alfaiataria." },
+  { slug: "slide-vizzano-claro", nome: "Slide Vizzano Claro", categoria: "acessorios", grupo: "Sapatos", imagem: slideVizzano.url, enquadramento: "inteiro", tamanhos: ["Consultar numeração"], descricao: "Slide claro com tiras cruzadas, solado tratorado e o nome Vizzano em detalhe dourado.", dica: "Use com shorts, saias ou vestidos casuais." },
+  { slug: "rasteira-branca", nome: "Rasteira Branca", categoria: "acessorios", grupo: "Sapatos", imagem: rasteiraBranca.url, enquadramento: "inteiro", tamanhos: ["Consultar numeração"], descricao: "Rasteira branca com tira larga recortada e solado baixo em tom caramelo.", dica: "Fica linda com peças leves e looks do dia a dia." },
 ];
 
 export const medidas = [

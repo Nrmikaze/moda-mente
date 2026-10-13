@@ -36,7 +36,7 @@ function Home() {
           <div className="max-w-lg text-background">
             <p className="text-xs uppercase tracking-[0.25em]">MV Modas</p>
             <h1 className="mt-4 text-5xl font-semibold leading-tight md:text-6xl">Tendência que passa. Estilo que fica.</h1>
-            <p className="mt-4 text-lg opacity-90">Peças atemporais para você e para os pequenos — do jeitinho que a vida pede.</p>
+            <p className="mt-4 text-lg opacity-90">Peças atemporais para você e para os pequenos do jeitinho que a vida pede.</p>
             <Button asChild size="lg" className="mt-8"><Link to="/produto" search={{ categoria: undefined }}>Ver coleção</Link></Button>
           </div>
         </div>

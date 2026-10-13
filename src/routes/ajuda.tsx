@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, PageHeader } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { medidas } from "@/lib/catalogo";
+import { atendimento, horarioLegivel } from "@/lib/atendimento";
 
 export const Route = createFileRoute("/ajuda")({
   head: () => ({ meta: [
@@ -31,8 +32,8 @@ function Help() {
       <PageHeader eyebrow="Estamos por aqui" title="Central de Atendimento" intro="Encontre o que precisa para escolher sua próxima peça." />
       <div className="mx-auto max-w-4xl px-6">
         <section className="mb-8 grid gap-5 border-y border-border py-7 sm:grid-cols-3" aria-label="Horário e telefone do atendimento">
-          <div><h2 className="font-semibold">Atendimento online</h2><p className="mt-2 text-muted-foreground">Segunda a sexta, das 8h às 16h — pelo WhatsApp, Instagram e e-mail</p></div>
-          <div><h2 className="font-semibold">Atendimento presencial</h2><p className="mt-2 text-muted-foreground">Segunda a sábado, das 9h às 17h — na loja</p></div>
+          <div><h2 className="font-semibold">Atendimento online</h2><p className="mt-2 text-muted-foreground">Disponível {atendimento.online.horasDisponiveis}h via {atendimento.online.canal}</p></div>
+          <div><h2 className="font-semibold">Atendimento presencial</h2>{atendimento.presencial.map((periodo) => <p key={periodo.dias} className="mt-2 text-muted-foreground">{periodo.dias}, das {horarioLegivel(periodo.abertura)} às {horarioLegivel(periodo.fechamento)}</p>)}</div>
           <div><h2 className="font-semibold">Telefone</h2><a className="mt-2 inline-block text-muted-foreground underline underline-offset-4 hover:text-foreground" href="tel:+5521964656323">21-964656323</a></div>
         </section>
         <nav aria-label="Assuntos da central de atendimento" className="grid gap-x-6 gap-y-3 border-y border-border py-6 sm:grid-cols-2">
@@ -41,7 +42,7 @@ function Help() {
         <div className="divide-y divide-border">
           <section id="como-comprar" className="scroll-mt-32 py-9">
             <h2 className="text-2xl font-semibold">Como comprar?</h2>
-            <p className="mt-3 text-muted-foreground">Explore a coleção, escolha sua peça e toque em “QUERO ESSE”. Na página do produto, selecione o tamanho e toque em “Comprar pelo WhatsApp”. A conversa com a loja já vai com a peça e o tamanho escolhidos; por lá, confirmamos disponibilidade e combinamos o pagamento.</p>
+            <p className="mt-3 text-muted-foreground">Explore a coleção, escolha sua peça e toque em “Consultar”. Na página do produto, selecione o tamanho e toque em “Comprar pelo WhatsApp”. A conversa com a loja já vai com a peça e o tamanho escolhidos; por lá, confirmamos disponibilidade e combinamos o pagamento.</p>
             <Button asChild variant="outline" className="mt-5"><Link to="/produto" search={{ categoria: undefined }}>Ver coleção</Link></Button>
           </section>
           <section id="tamanho" className="scroll-mt-32 py-9">

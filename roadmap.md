@@ -14,3 +14,6 @@
 - [x] Trocar as fotos da fileira de Bolsas pelas três novas enviadas
 - [x] Trocar fotos da aba Infantil pelas 4 novas (nomes dados, vestido vermelho com selo Destaque)
 - [x] Adicionar 4ª Bolsa Anandra (foto bege ajustada para o padrão das outras)
+- [x] Atualizar texto da Início, remover selo e trocar botões por Consultar
+- [x] Adicionar quatro fotos em Joias e quatro em Sapatos
+- [x] Atualizar e verificar horários de atendimento

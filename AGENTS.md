@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Mantenha os produtos centralizados em `src/lib/catalogo.ts` para que vitrine e detalhes exibam as mesmas informações.
+- Keep customer-service hours in `src/lib/atendimento.ts` with rule tests so the displayed schedule stays consistent with store requirements.
