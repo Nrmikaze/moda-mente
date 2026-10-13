@@ -25,7 +25,7 @@ export const Route = createFileRoute("/produto/$slug")({
   component: Detalhe,
 });
 
-function ZoomImagem({ src, alt, foco }: { src: string; alt: string; foco?: string | undefined }) {
+function ZoomImagem({ src, alt, foco, inteiro }: { src: string; alt: string; foco?: string | undefined; inteiro?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [origem, setOrigem] = useState("50% 50%");
   const [ativo, setAtivo] = useState(false);
@@ -54,7 +54,7 @@ function ZoomImagem({ src, alt, foco }: { src: string; alt: string; foco?: strin
         width={600}
         height={600}
         draggable={false}
-        className="aspect-square w-full select-none object-cover transition-transform duration-200 ease-out"
+        className={`aspect-square w-full select-none ${inteiro ? "object-contain" : "object-cover"} transition-transform duration-200 ease-out`}
         style={{ transformOrigin: origem, transform: ativo ? "scale(1.8)" : "scale(1)", objectPosition: foco }}
       />
     </div>
@@ -73,7 +73,7 @@ function Detalhe() {
         <Link to="/produto" search={{ categoria: peca.categoria }} className="text-sm text-muted-foreground hover:text-foreground">← Voltar para {categoria?.nome}</Link>
       </div>
       <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-12 pt-8 md:grid-cols-2 md:gap-16">
-        <ZoomImagem src={peca.imagem} alt={peca.nome} foco={peca.foco} />
+        <ZoomImagem src={peca.imagem} alt={peca.nome} foco={peca.foco} inteiro={peca.enquadramento === "inteiro"} />
         <div className="md:py-4">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{categoria?.nome}</p>
           <h1 className="mt-3 text-4xl font-semibold">{peca.nome}</h1>
