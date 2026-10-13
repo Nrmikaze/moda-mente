@@ -10,22 +10,14 @@ import bolsa1 from "@/assets/products/bolsa-anandra-1.png.asset.json";
 import bolsa2 from "@/assets/products/bolsa-anandra-2.png.asset.json";
 import bolsa3 from "@/assets/products/bolsa-anandra-3.png.asset.json";
 import bolsa4 from "@/assets/products/bolsa-anandra-4.png.asset.json";
-import joia1 from "@/assets/products/joias-1.jpg";
-import joia2 from "@/assets/products/joias-2.jpg";
-import joia3 from "@/assets/products/joias-3.jpg";
-import joia4 from "@/assets/products/joias-4.jpg";
-import sapato1 from "@/assets/products/sapatos-1.jpg";
-import sapato2 from "@/assets/products/sapatos-2.jpg";
-import sapato3 from "@/assets/products/sapatos-3.jpg";
-import sapato4 from "@/assets/products/sapatos-4.jpg";
-import anelEstrela from "@/assets/products/colecao-nova-9.png.asset.json";
-import conjuntoCoracao from "@/assets/products/colecao-nova-10.png.asset.json";
-import correnteElos from "@/assets/products/colecao-nova-11.png.asset.json";
-import correnteDelicada from "@/assets/products/colecao-nova-12.png.asset.json";
-import sandaliaPreta from "@/assets/products/colecao-nova-13.png.asset.json";
-import sandaliaNude from "@/assets/products/colecao-nova-14.png.asset.json";
-import slideVizzano from "@/assets/products/colecao-nova-15.png.asset.json";
-import rasteiraBranca from "@/assets/products/colecao-nova-16.png.asset.json";
+import anelEstrela from "@/assets/products/joia-anel-estrela.png";
+import conjuntoCoracao from "@/assets/products/joia-conjunto-coracao.png";
+import correnteElos from "@/assets/products/joia-corrente-elos.png";
+import correnteDelicada from "@/assets/products/joia-corrente-delicada.png";
+import sandaliaPreta from "@/assets/products/sapato-sandalia-preta.png";
+import sandaliaNude from "@/assets/products/sapato-sandalia-nude.png";
+import slideVizzano from "@/assets/products/sapato-slide-claro.png";
+import rasteiraBranca from "@/assets/products/sapato-rasteira-branca.png";
 
 export const categorias = [
   { id: "feminino", nome: "Feminino", chamada: "Peças para acompanhar todos os seus momentos." },
@@ -64,15 +56,7 @@ export const pecas: Peca[] = [
   { slug: "bolsa-anandra-3", nome: "Bolsa Anandra", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa3.url, tamanhos: ["Único"], descricao: "Tote bicolor em caramelo com alças e detalhes em marrom escuro, bolso frontal com zíper e acabamentos metalizados. A coringa que vai do trabalho ao fim de semana.", dica: "Fica linda com peças creme, brancas ou jeans." },
   { slug: "bolsa-anandra-4", nome: "Bolsa Anandra", categoria: "acessorios", grupo: "Bolsas", imagem: bolsa4.url, tamanhos: ["Único"], descricao: "Bolsa transversal em tom areia com fecho giratório dourado, alça ajustável e o nome da marca em detalhe metálico. Compacta e elegante para o dia a dia.", dica: "O tom areia combina com tudo — do jeans ao vestido estampado." },
 
-  { slug: "brincos-argolas-douradas", nome: "Brincos de Argola Dourados", categoria: "acessorios", grupo: "Joias", imagem: joia1, tamanhos: ["Único"], descricao: "Argolas douradas com linhas esculturais que iluminam o rosto sem esforço.", dica: "Use com cabelo preso para destacar o acessório." },
-  { slug: "colar-de-perolas", nome: "Colar de Pérolas", categoria: "acessorios", grupo: "Joias", imagem: joia2, tamanhos: ["Único"], descricao: "Colar delicado com pérolas e corrente fina para dar um toque clássico à produção.", dica: "Combine com gola aberta ou camisa branca." },
-  { slug: "pulseira-de-elos", nome: "Pulseira de Elos", categoria: "acessorios", grupo: "Joias", imagem: joia3, tamanhos: ["Único"], descricao: "Pulseira dourada de elos para acompanhar tanto looks simples quanto ocasiões especiais.", dica: "Use sozinha ou com outras pulseiras finas." },
-  { slug: "colar-pingente-prateado", nome: "Colar com Pingente Prateado", categoria: "acessorios", grupo: "Joias", imagem: joia4, tamanhos: ["Único"], descricao: "Corrente prateada com pingente discreto para um brilho sutil no dia a dia.", dica: "Fica bonito com decotes e camisetas lisas." },
-  { slug: "sapatilha-preta", nome: "Sapatilha Preta", categoria: "acessorios", grupo: "Sapatos", imagem: sapato1, tamanhos: ["34", "35", "36", "37", "38", "39"], descricao: "Sapatilha preta de visual clássico, com laço discreto e silhueta versátil.", dica: "Vai bem com vestidos, saias e jeans." },
-  { slug: "sandalia-clara", nome: "Sandália Clara", categoria: "acessorios", grupo: "Sapatos", imagem: sapato2, tamanhos: ["34", "35", "36", "37", "38", "39"], descricao: "Sandália clara de salto baixo e tiras delicadas para passeios e ocasiões especiais.", dica: "Combine com vestido midi ou calça de linho." },
-  { slug: "mocassim-vinho", nome: "Mocassim Vinho", categoria: "acessorios", grupo: "Sapatos", imagem: sapato3, tamanhos: ["34", "35", "36", "37", "38", "39"], descricao: "Mocassim em tom vinho com linhas clássicas e personalidade para o cotidiano.", dica: "Experimente com calça reta e camisa." },
-  { slug: "tenis-branco", nome: "Tênis Branco", categoria: "acessorios", grupo: "Sapatos", imagem: sapato4, tamanhos: ["34", "35", "36", "37", "38", "39"], descricao: "Tênis branco de desenho minimalista para acompanhar produções casuais.", dica: "Fica ótimo com jeans ou vestido." },
-  { slug: "anel-estrela", nome: "Anel Estrela", categoria: "acessorios", grupo: "Joias", imagem: anelEstrela.url, enquadramento: "inteiro", tamanhos: ["Consultar numeração"], descricao: "Anel em tom dourado com aro trabalhado e detalhe de estrela com pedra clara no centro.", dica: "Combine com acessórios delicados em tom dourado." },
+  { slug: "anel-estrela", nome: "Anel Estrela", categoria: "acessorios", grupo: "Joias", imagem: anelEstrela, tamanhos: ["Consultar numeração"], descricao: "Anel em tom dourado com aro trabalhado e detalhe de estrela com pedra clara no centro.", dica: "Combine com acessórios delicados em tom dourado." },
   { slug: "conjunto-coracao", nome: "Conjunto Coração", categoria: "acessorios", grupo: "Joias", imagem: conjuntoCoracao.url, enquadramento: "inteiro", tamanhos: ["Único"], descricao: "Colar e brincos em formato de coração, em tom dourado e com detalhes brilhantes.", dica: "Use com um decote aberto para destacar o colar." },
   { slug: "corrente-elos-dourada", nome: "Corrente de Elos Dourada", categoria: "acessorios", grupo: "Joias", imagem: correnteElos.url, enquadramento: "inteiro", tamanhos: ["Único"], descricao: "Corrente em tom dourado com elos arredondados, sem pingente, para completar diferentes produções.", dica: "Use sozinha ou combine com um colar de outro comprimento." },
   { slug: "corrente-delicada-dourada", nome: "Corrente Delicada Dourada", categoria: "acessorios", grupo: "Joias", imagem: correnteDelicada.url, enquadramento: "inteiro", tamanhos: ["Único"], descricao: "Corrente fina em tom dourado, com desenho delicado e sem pingente.", dica: "Completa looks com camisetas, blusas ou vestidos." },
