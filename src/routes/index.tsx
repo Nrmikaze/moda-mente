@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero.jpg";
-import fem from "@/assets/products/conjunto-dia-de-sol.jpg.asset.json";
-import inf from "@/assets/products/roupa-infantil-2.png.asset.json";
-import bas from "@/assets/products/bolsa-anandra-1.png.asset.json";
+import fem from "@/assets/products/conjunto-dia-de-sol.png";
+import inf from "@/assets/products/roupa-infantil-2.png";
+import bas from "@/assets/products/bolsa-anandra-1.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,9 +21,9 @@ export const Route = createFileRoute("/")({
 });
 
 const cats = [
-  { img: fem.url, title: "Feminino", text: "Vestidos, blusas e conjuntos que vão do café da manhã ao happy hour sem perder o charme." },
-  { img: inf.url, title: "Infantil", text: "Conforto para brincar, estilo para arrasar. Roupinhas que acompanham cada aventura." },
-  { img: bas.url, title: "Acessórios", text: "Detalhes que transformam o look e deixam cada produção ainda mais especial." },
+  { img: fem, title: "Feminino", text: "Vestidos, blusas e conjuntos que vão do café da manhã ao happy hour sem perder o charme." },
+  { img: inf, title: "Infantil", text: "Conforto para brincar, estilo para arrasar. Roupinhas que acompanham cada aventura." },
+  { img: bas, title: "Acessórios", text: "Detalhes que transformam o look e deixam cada produção ainda mais especial." },
 ];
 
 function Home() {
