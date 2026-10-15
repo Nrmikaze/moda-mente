@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Star } from "lucide-react";
-import logo from "@/assets/mv-logo-preta.png.asset.json";
+import logo from "@/assets/mv-logo-preta.png";
 import { PaymentMarks, SecureMark } from "@/components/PaymentMarks";
 
 const nav = [

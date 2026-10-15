@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero.jpg";
-import fem from "@/assets/products/conjunto-dia-de-sol.jpg.asset.json";
-import inf from "@/assets/products/roupa-infantil-2.png.asset.json";
-import bas from "@/assets/products/bolsa-anandra-1.png.asset.json";
+import fem from "@/assets/products/conjunto-dia-de-sol.png";
+import inf from "@/assets/products/roupa-infantil-2.png";
+import bas from "@/assets/products/bolsa-anandra-1.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
