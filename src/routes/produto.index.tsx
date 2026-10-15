@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MessageCircle, Phone, Store } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { categorias, pecas, medidas, gruposAcessorios, type Categoria } from "@/lib/catalogo";
+import { atendimento, horarioLegivel } from "@/lib/atendimento";
 
 export const Route = createFileRoute("/produto/")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -62,14 +64,51 @@ function Colecao() {
       </section>
 
       <section className="mx-auto max-w-3xl px-6 py-16">
-        <h2 className="text-center text-3xl font-semibold">Tabela de medidas femininas</h2>
-        <p className="mt-2 text-center text-muted-foreground">Medidas do corpo em centímetros. Para medidas infantis ou acessórios, fale com a gente.</p>
-        <div className="mt-6 overflow-x-auto rounded-md ring-1 ring-border">
-          <table className="w-full min-w-[520px] text-center text-sm">
-            <thead className="bg-secondary"><tr>{["Tamanho", "Busto", "Cintura", "Quadril"].map((h) => <th key={h} className="p-3">{h}</th>)}</tr></thead>
-            <tbody>{medidas.map((r) => <tr key={r[0]} className="border-t border-border">{r.map((c, i) => <td key={i} className="p-3">{c}</td>)}</tr>)}</tbody>
-          </table>
-        </div>
+        {categoria === "infantil" || categoria === "acessorios" ? (
+          <div className="rounded-md ring-1 ring-border p-6 md:p-8">
+            <h2 className="text-center text-3xl font-semibold">Central de atendimento</h2>
+            <p className="mt-2 text-center text-muted-foreground">Qualquer dúvida, é só chamar a gente.</p>
+            <div className="mt-8 grid gap-4">
+              <div className="flex items-start gap-4 rounded-md bg-secondary p-4">
+                <MessageCircle className="mt-0.5 shrink-0 text-primary" aria-hidden />
+                <div>
+                  <p className="font-medium">Atendimento online</p>
+                  <p className="text-sm text-muted-foreground">Disponível 24h via WhatsApp.</p>
+                  <a className="mt-1 inline-block text-sm text-primary hover:underline" href="https://wa.me/5521964656323" target="_blank" rel="noreferrer">Conversar no WhatsApp</a>
+                </div>
+              </div>
+              <div className="flex items-start gap-4 rounded-md bg-secondary p-4">
+                <Store className="mt-0.5 shrink-0 text-primary" aria-hidden />
+                <div>
+                  <p className="font-medium">Atendimento presencial</p>
+                  <ul className="text-sm text-muted-foreground">
+                    {atendimento.presencial.map((h) => (
+                      <li key={h.dias}>{h.dias}, das {horarioLegivel(h.abertura)} às {horarioLegivel(h.fechamento)}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="flex items-start gap-4 rounded-md bg-secondary p-4">
+                <Phone className="mt-0.5 shrink-0 text-primary" aria-hidden />
+                <div>
+                  <p className="font-medium">Telefone</p>
+                  <a href="tel:+5521964656323" className="text-sm text-muted-foreground hover:text-foreground">(21) 96465-6323</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <h2 className="text-center text-3xl font-semibold">Tabela de medidas femininas</h2>
+            <p className="mt-2 text-center text-muted-foreground">Medidas do corpo em centímetros. Para medidas infantis ou acessórios, fale com a gente.</p>
+            <div className="mt-6 overflow-x-auto rounded-md ring-1 ring-border">
+              <table className="w-full min-w-[520px] text-center text-sm">
+                <thead className="bg-secondary"><tr>{["Tamanho", "Busto", "Cintura", "Quadril"].map((h) => <th key={h} className="p-3">{h}</th>)}</tr></thead>
+                <tbody>{medidas.map((r) => <tr key={r[0]} className="border-t border-border">{r.map((c, i) => <td key={i} className="p-3">{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          </>
+        )}
         <div className="mt-12 space-y-4 border-t border-border pt-8 text-muted-foreground leading-relaxed">
           <h2 className="text-2xl font-semibold text-foreground">Temos muito mais para você!</h2>
           <p>As peças apresentadas em nosso site são apenas uma amostra de algumas das roupas disponíveis em nossa loja. Temos muito mais opções de modelos, tamanhos, cores e estilos esperando por você!</p>
