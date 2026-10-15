@@ -21,9 +21,9 @@ export const Route = createFileRoute("/")({
 });
 
 const cats = [
-  { img: fem.url, title: "Feminino", text: "Vestidos, blusas e conjuntos que vão do café da manhã ao happy hour sem perder o charme." },
-  { img: inf.url, title: "Infantil", text: "Conforto para brincar, estilo para arrasar. Roupinhas que acompanham cada aventura." },
-  { img: bas.url, title: "Acessórios", text: "Detalhes que transformam o look e deixam cada produção ainda mais especial." },
+  { img: fem, title: "Feminino", text: "Vestidos, blusas e conjuntos que vão do café da manhã ao happy hour sem perder o charme." },
+  { img: inf, title: "Infantil", text: "Conforto para brincar, estilo para arrasar. Roupinhas que acompanham cada aventura." },
+  { img: bas, title: "Acessórios", text: "Detalhes que transformam o look e deixam cada produção ainda mais especial." },
 ];
 
 function Home() {
