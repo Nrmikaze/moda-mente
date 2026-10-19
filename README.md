@@ -34,7 +34,7 @@ O site foi publicado e está hospedado na plataforma Vercel, utilizando um domí
 
 Link do site: https://www.mvmodas.com.br/
 
-Repositório GitHub: 
+Repositório GitHub: https://github.com/Nrmikaze/moda-mente.git
 
 Integrantes
 
