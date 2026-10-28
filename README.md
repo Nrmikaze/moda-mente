@@ -39,5 +39,5 @@ Repositório GitHub: https://github.com/Nrmikaze/moda-mente.git
 Integrantes
 
 * João Vitor Esmeraldo De Oliveira
-* Bruno De Douza Dosta
+* Bruno De Souza Costa
 * Philipe Santos Souza
